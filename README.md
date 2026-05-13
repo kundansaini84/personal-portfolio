@@ -1,8 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kundan Saini - Personal Portfolio
 
-## Getting Started
+A modern, responsive, and highly interactive personal portfolio website designed to showcase projects, skills, experience, and professional services. Built with a focus on premium aesthetics, dynamic animations, and optimal user experience.
 
-First, run the development server:
+## ✨ Features
+
+- **Modern UI/UX:** Premium design with glassmorphism effects and clean typography.
+- **Interactive Animations:** Powered by Framer Motion for smooth scroll effects, page transitions, and micro-interactions.
+- **Scroll Progress Indicator:** Dynamic top progress bar tracking scroll depth.
+- **Responsive Design:** Fully responsive across all devices (mobile, tablet, desktop).
+- **Comprehensive Sections:**
+  - **Hero:** Impactful introduction.
+  - **About:** Personal background and mission.
+  - **Skills:** Technical proficiencies and tools.
+  - **Projects:** Showcase of featured work.
+  - **Experience:** Professional journey and timeline.
+  - **Services:** Offerings and areas of expertise.
+  - **Testimonials:** Client feedback and reviews.
+  - **Contact:** Get in touch with social links.
+
+## 🛠 Tech Stack
+
+- **Framework:** [Next.js](https://nextjs.org/) 16 (App Router)
+- **Library:** [React](https://react.dev/) 19
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **Icons:** [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   ```
+
+2. Navigate to the project directory:
+   ```bash
+   cd "portfilio website"
+   ```
+
+3. Install the dependencies:
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
+
+### Running the Development Server
+
+Start the local development server:
 
 ```bash
 npm run dev
@@ -10,27 +63,21 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. The page auto-updates as you edit the files in the `src` directory.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` - Next.js App Router pages and global layouts.
+- `src/components/` - Reusable UI components (Hero, About, Projects, etc.).
 
-## Learn More
+## 🌐 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The easiest way to deploy this Next.js app is to use the [Vercel Platform](https://vercel.com/new) from the creators of Next.js.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source and available under the [MIT License](LICENSE).

@@ -95,7 +95,7 @@ export default function Hero() {
             <div className="absolute inset-2 rounded-full border border-white/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
             <div className="absolute inset-4 rounded-full overflow-hidden border-2 border-white/5">
               <Image 
-                src="/profile.jpg" 
+                src="/profile.png" 
                 alt="Kundan Saini" 
                 fill
                 className="object-cover"

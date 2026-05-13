@@ -10,13 +10,15 @@ const projects = [
     description: "AI-powered digital platform for managing and scaling modern library systems. Includes a responsive dashboard, cloud database, and intelligent features.",
     features: ["Firebase backend", "Authentication", "AI integration", "Responsive dashboard", "Cloud database"],
     tech: ["React", "Firebase", "Tailwind CSS"],
-    github: "#"
+    github: "#",
+    link: "https://lib-nexus-1.vercel.app/"
   },
   {
     title: "GST Billing Website",
     description: "Modern GST invoice and billing system for Indian businesses. Simplifies tax calculation and provides professional invoice generation and printing.",
     features: ["Auto GST calculation", "Invoice generation", "Print support", "Product management", "Professional UI"],
     tech: ["React", "JavaScript", "Firebase"],
+    link: "https://swift-bill-five.vercel.app/"
   },
   {
     title: "School & Hospital Information Systems",
@@ -69,9 +71,11 @@ export default function Projects() {
                       <FaGithub size={20} />
                     </a>
                   )}
-                  <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
-                    <ExternalLink size={20} />
-                  </a>
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                      <ExternalLink size={20} />
+                    </a>
+                  )}
                 </div>
               </div>
 
