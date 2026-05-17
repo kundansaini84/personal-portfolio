@@ -8,6 +8,7 @@ import Experience from "@/components/Experience";
 import Services from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
+import Resume from "@/components/Resume";
 import { motion, useScroll } from "framer-motion";
 
 export default function Home() {
@@ -28,6 +29,7 @@ export default function Home() {
       <Experience />
       <Services />
       <Testimonials />
+      <Resume />
       <Contact />
       
       <footer className="border-t border-white/10 py-8 text-center text-gray-500 text-sm glass">

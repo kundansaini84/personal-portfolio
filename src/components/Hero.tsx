@@ -74,7 +74,9 @@ export default function Hero() {
               Contact Me
             </a>
             <a
-              href="/resume.pdf"
+              href="/KundanSaini_Portfolio.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3 rounded-full glass border border-white/20 hover:bg-white/10 text-white font-medium flex items-center gap-2 transition-all"
             >
               <Download size={18} /> Resume
