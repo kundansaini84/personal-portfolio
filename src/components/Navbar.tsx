@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -18,6 +19,9 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const activeSection = useActiveSection(
+    navLinks.map((link) => link.href.replace("#", ""))
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,16 +46,26 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex gap-8 items-center">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm text-gray-300 hover:text-white transition-colors relative group"
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-blue-500 transition-all group-hover:w-full"></span>
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace("#", "");
+            const isActive = activeSection === sectionId;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-sm transition-colors relative group ${
+                  isActive ? "text-white" : "text-gray-300 hover:text-white"
+                }`}
+              >
+                {link.name}
+                <span
+                  className={`absolute -bottom-1 left-0 h-[2px] bg-blue-500 transition-all ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                ></span>
+              </Link>
+            );
+          })}
           <a
             href="#contact"
             className="px-5 py-2 text-sm font-medium rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all"
@@ -78,16 +92,24 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             className="absolute top-full left-0 right-0 glass-card p-6 flex flex-col gap-4 md:hidden border-t border-white/10"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-gray-300 hover:text-white text-lg py-2 border-b border-white/5"
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const sectionId = link.href.replace("#", "");
+              const isActive = activeSection === sectionId;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-lg py-2 border-b border-white/5 transition-colors ${
+                    isActive
+                      ? "text-white font-medium"
+                      : "text-gray-300 hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </motion.div>
         )}
       </AnimatePresence>

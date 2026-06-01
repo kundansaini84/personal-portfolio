@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download, Terminal } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
@@ -40,7 +40,7 @@ export default function Hero() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-            Hi, I'm <br />
+            Hi, I&apos;m <br />
             <span className="text-gradient">Kundan Saini</span>
           </h1>
 

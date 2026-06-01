@@ -2,15 +2,16 @@
 
 import { motion } from "framer-motion";
 import { Code, Server, Bot, Zap, Database, Layout } from "lucide-react";
+import { highlights } from "@/data/about";
 
-const highlights = [
-  { icon: <Bot size={24} />, title: "AI Development", desc: "Building smart, automated solutions using modern AI tools and APIs." },
-  { icon: <Database size={24} />, title: "Firebase & Backend", desc: "Creating scalable cloud databases and secure authentication systems." },
-  { icon: <Code size={24} />, title: "Modern Web Apps", desc: "Developing fast, responsive, and SEO-optimized React/Next.js applications." },
-  { icon: <Zap size={24} />, title: "Automation Systems", desc: "Streamlining workflows to save time and boost productivity." },
-  { icon: <Server size={24} />, title: "SaaS Development", desc: "Building end-to-end software products ready for the market." },
-  { icon: <Layout size={24} />, title: "UI/UX Design", desc: "Crafting beautiful, premium, and user-friendly interfaces." },
-];
+const iconMap = {
+  Bot,
+  Database,
+  Code,
+  Zap,
+  Server,
+  Layout,
+};
 
 export default function About() {
   return (
@@ -53,22 +54,25 @@ export default function About() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass p-6 rounded-2xl hover:bg-white/5 transition-all border border-white/5 hover:border-blue-500/30 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all">
-                  {item.icon}
-                </div>
-                <h4 className="text-lg font-semibold mb-2 text-white">{item.title}</h4>
-                <p className="text-sm text-gray-400">{item.desc}</p>
-              </motion.div>
-            ))}
+            {highlights.map((item, index) => {
+              const IconComponent = iconMap[item.icon as keyof typeof iconMap];
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="glass p-6 rounded-2xl hover:bg-white/5 transition-all border border-white/5 hover:border-blue-500/30 group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all">
+                    {IconComponent && <IconComponent size={24} />}
+                  </div>
+                  <h4 className="text-lg font-semibold mb-2 text-white">{item.title}</h4>
+                  <p className="text-sm text-gray-400">{item.desc}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

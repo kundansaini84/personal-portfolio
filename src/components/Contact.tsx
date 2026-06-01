@@ -1,17 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageSquare, CheckCircle } from "lucide-react";
+import { Mail, MessageSquare, CheckCircle, Send, Loader2 } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram, FaTelegram, FaXTwitter } from "react-icons/fa6";
-import { useState } from "react";
+import { useState, useRef, FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("kundansaini339@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSending(true);
+    setError("");
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        formRef.current!,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      );
+      setSent(true);
+      formRef.current?.reset();
+      setTimeout(() => setSent(false), 5000);
+    } catch {
+      setError("Failed to send message. Please try again or email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -26,7 +53,7 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Let's <span className="text-blue-500">Connect</span></h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">Let&apos;s <span className="text-blue-500">Connect</span></h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
             Ready to build something amazing? Whether you have a project in mind, need a developer, or just want to chat about AI, feel free to reach out.
@@ -101,27 +128,73 @@ export default function Contact() {
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl"></div>
             <h3 className="text-2xl font-bold text-white mb-6">Send a Message</h3>
-            <form className="space-y-4 relative z-10">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 relative z-10">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-xs text-gray-400 ml-1">Name</label>
-                  <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors" placeholder="John Doe" />
+                  <input
+                    type="text"
+                    name="from_name"
+                    required
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors"
+                    placeholder="John Doe"
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-xs text-gray-400 ml-1">Email</label>
-                  <input type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors" placeholder="john@example.com" />
+                  <input
+                    type="email"
+                    name="from_email"
+                    required
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors"
+                    placeholder="john@example.com"
+                  />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-xs text-gray-400 ml-1">Subject</label>
-                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors" placeholder="Project Inquiry" />
+                <input
+                  type="text"
+                  name="subject"
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors"
+                  placeholder="Project Inquiry"
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-xs text-gray-400 ml-1">Message</label>
-                <textarea rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
+                <textarea
+                  name="message"
+                  rows={4}
+                  required
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-colors resize-none"
+                  placeholder="Tell me about your project..."
+                ></textarea>
               </div>
-              <button type="button" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] mt-2">
-                Send Message
+
+              {error && (
+                <p className="text-red-400 text-sm">{error}</p>
+              )}
+              {sent && (
+                <p className="text-green-400 text-sm">Message sent successfully! I&apos;ll get back to you soon.</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={sending}
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)] mt-2 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {sending ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Send Message
+                  </>
+                )}
               </button>
             </form>
           </motion.div>

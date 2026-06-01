@@ -7,7 +7,48 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Kundan Saini | AI Generalist & Full Stack Developer",
-  description: "I build modern AI-powered websites, automation systems, SaaS products, and scalable digital experiences.",
+  description:
+    "I build modern AI-powered websites, automation systems, SaaS products, and scalable digital experiences.",
+  keywords: [
+    "Kundan Saini",
+    "AI Generalist",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "Firebase Developer",
+    "SaaS Development",
+    "AI Automation",
+    "Web Developer India",
+  ],
+  authors: [{ name: "Kundan Saini" }],
+  creator: "Kundan Saini",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://kundansaini.dev",
+    siteName: "Kundan Saini Portfolio",
+    title: "Kundan Saini | AI Generalist & Full Stack Developer",
+    description:
+      "I build modern AI-powered websites, automation systems, SaaS products, and scalable digital experiences.",
+    images: [
+      {
+        url: "/profile.png",
+        width: 800,
+        height: 600,
+        alt: "Kundan Saini",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kundan Saini | AI Generalist & Full Stack Developer",
+    description:
+      "I build modern AI-powered websites, automation systems, SaaS products, and scalable digital experiences.",
+    images: ["/profile.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

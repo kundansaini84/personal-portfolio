@@ -2,37 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ExternalLink, Folder } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
-
-const projects = [
-  {
-    title: "LibNexus",
-    description: "AI-powered digital platform for managing and scaling modern library systems. Includes a responsive dashboard, cloud database, and intelligent features.",
-    features: ["Firebase backend", "Authentication", "AI integration", "Responsive dashboard", "Cloud database"],
-    tech: ["React", "Firebase", "Tailwind CSS"],
-    github: "#",
-    link: "https://lib-nexus-1.vercel.app/"
-  },
-  {
-    title: "GST Billing Website",
-    description: "Modern GST invoice and billing system for Indian businesses. Simplifies tax calculation and provides professional invoice generation and printing.",
-    features: ["Auto GST calculation", "Invoice generation", "Print support", "Product management", "Professional UI"],
-    tech: ["React", "JavaScript", "Firebase"],
-    link: "https://swift-bill-five.vercel.app/"
-  },
-  {
-    title: "School & Hospital Information Systems",
-    description: "Professional, SEO-optimized websites for institutions providing clear business information and robust contact management.",
-    features: ["Responsive UI", "Contact forms", "SEO optimized", "Information management", "Modern design"],
-    tech: ["Next.js", "Tailwind CSS", "React"],
-  },
-  {
-    title: "AI Automation Systems",
-    description: "Automation tools leveraging AI APIs to handle workflows, smart responses, and increase productivity for businesses.",
-    features: ["AI workflow automation", "Smart responses", "API integrations", "Productivity tools"],
-    tech: ["Node.js", "OpenAI API", "React"],
-  }
-];
+import { projects } from "@/data/projects";
 
 export default function Projects() {
   return (
@@ -66,11 +36,6 @@ export default function Projects() {
                   <Folder size={24} />
                 </div>
                 <div className="flex gap-3">
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                      <FaGithub size={20} />
-                    </a>
-                  )}
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                       <ExternalLink size={20} />
